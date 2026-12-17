@@ -22,7 +22,7 @@
         }
     ],
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "league/uri": "^7.7.0"
     },
     "require-dev": {
