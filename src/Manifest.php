@@ -25,7 +25,6 @@
 namespace Idleberg\ViteManifest;
 
 use League\Uri\Uri;
-use League\Uri\BaseUri;
 
 class Manifest
 {
@@ -245,8 +244,6 @@ class Manifest
      */
     private function getPath(string $relativePath): string
     {
-        $baseUri = BaseUri::from($this->baseUri);
-
-        return $baseUri->withoutUriFactory()->resolve($relativePath);
+        return Uri::new($this->baseUri)->resolve($relativePath)->toString();
     }
 }
