@@ -226,8 +226,7 @@ class Manifest
      */
     private function calculateFileHash(string $file): string
     {
-        $contents = @file_get_contents($this->basePath . $file);
-        $digest = $contents !== false ? openssl_digest($contents, $this->algorithm, true) : false;
+        $digest = @hash_file($this->algorithm, $this->basePath . $file, true);
 
         if ($digest === false) {
             throw new \RuntimeException("Failed to calculate hash for: $file");
