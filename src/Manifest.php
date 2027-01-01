@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Copyright 2022-2026 Jan T. Sott & contributors
+ * Copyright 2022-2027 Jan T. Sott & contributors
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to
@@ -25,7 +25,6 @@
 namespace Idleberg\ViteManifest;
 
 use League\Uri\Uri;
-use League\Uri\BaseUri;
 
 class Manifest
 {
@@ -227,8 +226,7 @@ class Manifest
      */
     private function calculateFileHash(string $file): string
     {
-        $contents = @file_get_contents($this->basePath . $file);
-        $digest = $contents !== false ? openssl_digest($contents, $this->algorithm, true) : false;
+        $digest = @hash_file($this->algorithm, $this->basePath . $file, true);
 
         if ($digest === false) {
             throw new \RuntimeException("Failed to calculate hash for: $file");
@@ -245,8 +243,6 @@ class Manifest
      */
     private function getPath(string $relativePath): string
     {
-        $baseUri = BaseUri::from($this->baseUri);
-
-        return $baseUri->withoutUriFactory()->resolve($relativePath);
+        return Uri::new($this->baseUri)->resolve($relativePath)->toString();
     }
 }
